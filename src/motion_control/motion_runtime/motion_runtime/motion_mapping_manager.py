@@ -1,3 +1,5 @@
+"""Own motion-axis mapping files and validation outside the web layer."""
+
 import json
 import math
 import time

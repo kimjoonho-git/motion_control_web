@@ -1,4 +1,4 @@
-from motion_web_bridge.motion_run_manager import (
+from motion_runtime.motion_run_manager import (
     CONTINUOUS_LOOP_TOLERANCE_DEG,
     MotionRunManager,
 )

@@ -22,9 +22,9 @@ def generate_launch_description():
             }],
         ),
         Node(
-            package='motion_web_bridge',
-            executable='midi_monitor_node',
-            name='midi_monitor_node',
+            package='midi_control',
+            executable='midi_control_node',
+            name='midi_control_node',
             output='screen',
             parameters=[{
                 'input_topic': '/xtouch/midi',

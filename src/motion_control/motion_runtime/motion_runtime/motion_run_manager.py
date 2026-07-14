@@ -1,3 +1,5 @@
+"""Validate and execute motion plans independently from the web API process."""
+
 import ast
 import json
 import math
@@ -34,9 +36,9 @@ INITIAL_MOVE_TIME_OPTIONS_SEC = (5.0, 7.0, 10.0)
 class MotionRunManager(Node):
     """Runs a saved motion file through a saved motion-axis mapping.
 
-    This node is intentionally separate from the manual jog/action supervisor.
-    Motion file execution has its own lifecycle and publishes combined motor
-    setpoints directly to /motion_control/motor_command.
+    This node owns the motion-file lifecycle but never publishes to the final
+    hardware command topic. Combined setpoints are submitted to the supervisor
+    through /motion_control/motion_run_command.
     """
 
     def __init__(self) -> None:
@@ -46,7 +48,10 @@ class MotionRunManager(Node):
             self.declare_parameter('motion_state_topic', '/motion_control/motion_state').value
         )
         self.motor_command_topic = str(
-            self.declare_parameter('motor_command_topic', '/motion_control/motor_command').value
+            self.declare_parameter(
+                'motor_command_topic',
+                '/motion_control/motion_run_command',
+            ).value
         )
         self.request_topic = str(
             self.declare_parameter(

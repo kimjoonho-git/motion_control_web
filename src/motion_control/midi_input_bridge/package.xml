@@ -2,7 +2,7 @@
 <package format="3">
   <name>midi_input_bridge</name>
   <version>0.1.0</version>
-  <description>X-Touch MIDI monitor bridge with touch-safe fader position hold.</description>
+  <description>X-Touch device driver with touch-safe fader position hold.</description>
   <maintainer email="joonho_test@example.com">joonho_test</maintainer>
   <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>

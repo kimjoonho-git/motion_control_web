@@ -17,7 +17,7 @@ MIDI_VALUE_MIN = 0
 MIDI_VALUE_MAX = 16383
 
 
-class MidiMonitorNode(Node):
+class MidiControlNode(Node):
     """Read-only MIDI monitor and 14-bit-to-degree converter.
 
     This node intentionally has no motor command publisher. It only consumes the
@@ -26,7 +26,7 @@ class MidiMonitorNode(Node):
     """
 
     def __init__(self) -> None:
-        super().__init__('midi_monitor_node')
+        super().__init__('midi_control_node')
         self.input_topic = str(self.declare_parameter('input_topic', '/xtouch/midi').value)
         self.state_topic = str(
             self.declare_parameter('state_topic', '/motion_web/midi_monitor/state').value
@@ -296,7 +296,7 @@ class MidiMonitorNode(Node):
 
 def main(args: List[str] | None = None) -> None:
     rclpy.init(args=args)
-    node = MidiMonitorNode()
+    node = MidiControlNode()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

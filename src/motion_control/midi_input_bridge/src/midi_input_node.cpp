@@ -1,3 +1,5 @@
+// X-Touch hardware transport only. Bank, mapping, and motion policy belong
+// to the separate midi_control node.
 #include <algorithm>
 #include <array>
 #include <cctype>

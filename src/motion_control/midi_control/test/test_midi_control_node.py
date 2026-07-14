@@ -1,6 +1,6 @@
 import pytest
 
-from motion_web_bridge.midi_monitor_node import MIDI_VALUE_MAX, MidiMonitorNode
+from midi_control.midi_control_node import MIDI_VALUE_MAX, MidiControlNode
 
 
 def test_14bit_degree_conversion_and_reverse():
@@ -10,12 +10,12 @@ def test_14bit_degree_conversion_and_reverse():
         'max_deg': 90.0,
         'reversed': False,
     }
-    assert MidiMonitorNode._motion_degrees(0, mapping) == -90.0
-    assert MidiMonitorNode._motion_degrees(MIDI_VALUE_MAX, mapping) == 90.0
+    assert MidiControlNode._motion_degrees(0, mapping) == -90.0
+    assert MidiControlNode._motion_degrees(MIDI_VALUE_MAX, mapping) == 90.0
 
     mapping['reversed'] = True
-    assert MidiMonitorNode._motion_degrees(0, mapping) == 90.0
-    assert MidiMonitorNode._motion_degrees(MIDI_VALUE_MAX, mapping) == -90.0
+    assert MidiControlNode._motion_degrees(0, mapping) == 90.0
+    assert MidiControlNode._motion_degrees(MIDI_VALUE_MAX, mapping) == -90.0
 
 
 def test_disabled_channel_has_no_motion_value():
@@ -25,11 +25,11 @@ def test_disabled_channel_has_no_motion_value():
         'max_deg': 180.0,
         'reversed': False,
     }
-    assert MidiMonitorNode._motion_degrees(8192, mapping) is None
+    assert MidiControlNode._motion_degrees(8192, mapping) is None
 
 
 def test_mapping_rejects_equal_degree_limits():
-    node = MidiMonitorNode.__new__(MidiMonitorNode)
+    node = MidiControlNode.__new__(MidiControlNode)
     with pytest.raises(ValueError, match='must differ'):
         node._validated_mapping([{
             'channel': 0,
